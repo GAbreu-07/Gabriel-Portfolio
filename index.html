@@ -1035,7 +1035,7 @@
                     <div class="project-content">
                         <h2>DrivenByFaith3D Store</h2>
                         <p>
-                            The full e-commerce platform behind my 3D printing business, designed, built and run entirely by me. Customers browse products and print services, add to a cart, and pay through real Stripe checkout, while I run the whole operation — products, orders, coupons, availability and customer messages — from a custom admin dashboard. It also handles user accounts, email verification, order tracking and shipping.
+                            The full e-commerce platform behind my 3D printing business, designed, built and run entirely by me. Customers browse products and print services, add to a cart, and pay through real Stripe checkout. Behind the scenes I run the whole operation from a custom admin dashboard, managing products, orders, coupons, availability and customer messages. It also handles user accounts, email verification, order tracking and shipping.
                         </p>
                         <div class="project-tech">
                             <span class="tech-tag">Next.js 14</span>
@@ -1075,7 +1075,7 @@
                     <div class="project-content">
                         <h2>Family Faith Formation Check-In</h2>
                         <p>
-                            A check-in system I built for my parish's Family Faith Formation program. Instead of paper sign-in sheets, families check their kids into the right classroom in seconds, catechists take attendance for their own sessions, and admins manage families, classrooms and staff — all backed by QR codes and secure staff logins to keep it running smoothly.
+                            A check-in system I built for my parish's Family Faith Formation program. Instead of paper sign-in sheets, families check their kids into the right classroom in seconds, catechists take attendance for their own sessions, and admins manage families, classrooms and staff. QR codes and secure staff logins keep the whole thing fast and organized.
                         </p>
                         <div class="project-tech">
                             <span class="tech-tag">Next.js</span>
@@ -1095,7 +1095,7 @@
                     <div class="project-content">
                         <h2>Expense Tracking Software</h2>
                         <p>
-                            A private expense tracker that comes as both a desktop app and a website, and the two stay in sync. You import your bank and credit card statements (OFX, QFX, CSV, or PDF), review and de-duplicate the new charges, and it auto-categorizes everything, tracks multiple accounts, and charts where your money goes. Your data sits in an encrypted database on your own device — the optional cross-device sync only ever moves an end-to-end encrypted blob (with invite-code sign-up and self-service account reset), so no one, not even the server, can read your finances.
+                            A private expense tracker that comes as both a desktop app and a website, and the two stay in sync. You import your bank and credit card statements (OFX, QFX, CSV, or PDF), review and de-duplicate the new charges, and it auto-categorizes everything, tracks multiple accounts, and charts where your money goes. Your data sits in an encrypted database on your own device. The optional cross-device sync only ever moves an end-to-end encrypted blob (with invite-code sign-up and self-service account reset), so no one, not even the server, can read your finances.
                         </p>
                         <div class="project-tech">
                             <span class="tech-tag">Electron</span>
@@ -1472,63 +1472,63 @@
         // How each skill was used, per project (Git & VS Code handled generically below)
         const USAGE = {
             store: {
-                'Next.js': 'Built the whole store on the Next.js App Router: roughly 18 page routes for the storefront, service booking, gallery, order tracking and an admin dashboard, backed by around 20 API routes.',
-                'React': 'Every screen is React — the product listings and cart, customer account pages, and the admin panels for products, orders, coupons and availability.',
-                'TypeScript': 'The entire codebase is TypeScript, so the components, Prisma models and API routes are type-checked end to end.',
-                'JavaScript': 'All of the app and API logic is written in TypeScript on top of Next.js.',
-                'Tailwind CSS': 'Styled the entire storefront and admin interface with Tailwind utility classes.',
-                'Node.js': 'The API routes and server actions — orders, payments, email, image uploads — all run server-side on Node.',
-                'Prisma': 'Modeled the whole database in Prisma: 17 models including User, Product, Order, Address, Review, Coupon, Booking and AvailabilitySlot, all queried through Prisma Client.',
-                'PostgreSQL': 'Every bit of store data — products, orders, customers, inventory — lives in a PostgreSQL database.',
-                'SQL': 'All the store data is stored relationally in Postgres, with Prisma generating the SQL underneath.',
-                'Supabase': 'The store’s PostgreSQL database is hosted on Supabase.',
-                'Stripe': 'Wired up real payments with Stripe Checkout Sessions, a customer billing portal, and a webhook that marks orders paid when a charge succeeds.',
-                'Vercel': 'Hosted on Vercel, using Vercel Blob to store customer-uploaded order photos and gallery images.'
+                'Next.js': 'The whole store runs on the Next.js App Router. I built around 18 page routes for it, covering the storefront, service booking, the gallery, order tracking and a full admin dashboard, with roughly 20 API routes behind them doing the actual work. Most pages render on the server so they load fast, and I use Server Actions to handle the forms.',
+                'React': 'Every screen is a React component, from the product listings and shopping cart to the customer account pages and the admin panels where I manage products, orders, coupons and availability. Reusing components is what keeps the whole storefront looking consistent.',
+                'TypeScript': 'The entire codebase is TypeScript, so my components, the Prisma database models and the API routes are all type-checked. It caught a ton of mistakes for me before they ever reached the browser.',
+                'JavaScript': 'All the app logic and API routes are written in TypeScript, which is really just JavaScript with a type system layered on top.',
+                'Tailwind CSS': 'I styled the whole storefront and admin interface with Tailwind utility classes. It let me build a clean, responsive design quickly without writing much custom CSS by hand.',
+                'Node.js': 'Everything on the server runs on Node: the API routes and Server Actions that create orders, take Stripe payments, send confirmation emails and handle image uploads.',
+                'Prisma': 'I modeled the whole database in Prisma with 17 models, including User, Product, Order, Address, Review, Coupon, Booking and AvailabilitySlot. Prisma Client runs all the queries with full type safety, and its migrations keep the database schema in sync as I change things.',
+                'PostgreSQL': 'All of the store data lives in a PostgreSQL database: products, orders, customers, inventory, reviews and bookings, all related together with proper foreign keys.',
+                'SQL': 'The data is stored relationally in Postgres. Prisma writes the SQL for most of it, and I drop down to raw SQL myself when I need a query it cannot express cleanly.',
+                'Supabase': 'The store\'s PostgreSQL database is hosted on Supabase, which gives me a managed Postgres instance with connection pooling so it holds up when a lot of people are on the site at once.',
+                'Stripe': 'I wired up real payments with Stripe. Customers check out through Stripe Checkout Sessions, manage their billing in the Stripe customer portal, and a webhook listens for successful charges and automatically marks the matching order as paid.',
+                'Vercel': 'The store is hosted on Vercel, and I use Vercel Blob to store the photos customers upload with their orders along with all the gallery images.'
             },
             biztracker: {
-                'Next.js': 'Built as a Next.js App Router app with pages for costs, orders, loans, statement import, a login, and a demo mode.',
-                'React': 'The costs, orders and loans tables and the import-review screen — where I assign each imported transaction — are all React.',
-                'JavaScript': 'Written in TypeScript across the pages and API routes.',
-                'Node.js': 'Runs the database queries and parses uploaded bank statements server-side on Node.',
-                'PostgreSQL': 'Uses a Postgres database with tables for costs, orders, loans, and the import batches and transactions.',
-                'SQL': 'Talks to Postgres with hand-written SQL through node-postgres (pg) — no ORM — including the schema and every query.',
-                'Vercel': 'Deployed on Vercel.'
+                'Next.js': 'It is a Next.js App Router app with its own page for each part of the business finances: costs, orders, loans, the statement-import flow, a login and a demo mode.',
+                'React': 'The costs, orders and loans tables are all React, and so is the import-review screen where I go line by line and file each imported transaction into the right bucket before it saves.',
+                'JavaScript': 'The whole app, both the pages and the API routes, is written in TypeScript.',
+                'Node.js': 'Node does the heavy lifting on the server: running all the database queries and parsing whatever bank statement I upload.',
+                'PostgreSQL': 'It uses a Postgres database with tables for costs, orders and loans, plus separate tables that track each import batch and the individual transactions inside it.',
+                'SQL': 'I skipped the ORM on this one and talk to Postgres with hand-written SQL through node-postgres. I wrote the schema and every query myself, which really taught me how SQL works under the hood.',
+                'Vercel': 'The whole thing is deployed on Vercel.'
             },
             church: {
-                'Next.js': 'Built on the Next.js App Router with separate areas: a family check-in screen, a catechist attendance view, an admin section, and a login.',
-                'React': 'The family-search check-in flow, the catechist attendance view, and the admin screens for families, sessions and printable QR codes are all React.',
-                'JavaScript': 'Written in TypeScript throughout.',
-                'Node.js': 'Handles staff logins (NextAuth with bcrypt-hashed passwords) and all the attendance writes server-side on Node.',
-                'Prisma': 'Modeled the domain in Prisma — Family, Child, Classroom, StaffUser, Session and AttendanceRecord — with real database migrations.',
-                'PostgreSQL': 'Families, children, staff and attendance records are all stored in a Postgres database.',
-                'SQL': 'Reads and writes the attendance data in Postgres through Prisma.',
-                'Vercel': 'Deployed on Vercel.'
+                'Next.js': 'Built on the Next.js App Router and split into a few clear areas: a family check-in screen for the front desk, a catechist view for taking attendance, an admin section for managing everything, and a login.',
+                'React': 'The family-search check-in flow, the catechist attendance view, and the admin screens for families, sessions and printable QR codes are all built as React components.',
+                'JavaScript': 'Written in TypeScript from top to bottom.',
+                'Node.js': 'The server side runs on Node. It handles staff logins with NextAuth, where passwords are hashed with bcrypt so they are never stored in plain text, and it writes every attendance record.',
+                'Prisma': 'I modeled the whole domain in Prisma, with models for Family, Child, Classroom, StaffUser, Session and AttendanceRecord, and used real migrations so the database schema is versioned as the app grew.',
+                'PostgreSQL': 'All the families, children, staff accounts and attendance records live in a Postgres database.',
+                'SQL': 'It reads and writes all the attendance data in Postgres through Prisma.',
+                'Vercel': 'Deployed on Vercel so the parish can pull it up from any device at check-in time.'
             },
             expense: {
-                'Electron': 'The desktop version is an Electron app (built with electron-vite) — a React + Tailwind interface running on a Node main process.',
-                'React': 'The desktop app and the web version share the same React + Tailwind interface, with Recharts driving the spending dashboard.',
-                'TypeScript': 'The whole thing — desktop app, web app, and the sync functions — is written in TypeScript.',
-                'Tailwind CSS': 'Styled both the desktop and the web version with Tailwind.',
-                'SQLite': 'Transactions live in an encrypted SQLite database (better-sqlite3-multiple-ciphers on desktop, sql.js on the web) that stays on your own device.',
-                'SQL': 'Reads and writes your accounts and transactions with SQL against that local SQLite database.',
-                'JavaScript': 'Written in TypeScript across the desktop app, the web app, and the serverless sync functions.',
-                'Node.js': 'Node runs the Electron main process (PDF parsing with pdf.js, watched-folder imports with chokidar) plus the serverless functions for invite codes and the sync relay.',
-                'Vercel': 'The web version is hosted on Vercel, and the opt-in cross-device sync runs on Vercel Blob — it only ever stores one opaque, end-to-end encrypted blob, so the server can never read your data.'
+                'Electron': 'The desktop version is an Electron app built with electron-vite. It wraps a React and Tailwind interface around a Node process, so it installs and feels like a normal Mac or Windows program while still being built with web tech.',
+                'React': 'The desktop app and the website share the exact same React and Tailwind interface, and Recharts powers the dashboard that charts your spending by category.',
+                'TypeScript': 'The whole project is TypeScript: the desktop app, the web app and the little sync functions all share the same typed code.',
+                'Tailwind CSS': 'Both the desktop and the web version are styled with Tailwind, which is what keeps the two looking identical.',
+                'SQLite': 'Every transaction lives in an encrypted SQLite database (better-sqlite3-multiple-ciphers on the desktop, sql.js in the browser) that stays on your own device, so your finances never sit on anyone else\'s server.',
+                'SQL': 'It reads and writes your accounts and transactions with SQL straight against that local SQLite database.',
+                'JavaScript': 'Everything, the desktop app, the web app and the sync functions, is written in TypeScript.',
+                'Node.js': 'Node runs the Electron main process, where it parses PDF statements with pdf.js and watches a folder for new statement files with chokidar, and it also powers the small serverless functions behind the invite codes and the sync relay.',
+                'Vercel': 'The web version is hosted on Vercel, and the optional cross-device sync runs on Vercel Blob. It only ever stores one scrambled, end-to-end encrypted blob, so even the server has no way to read your data.'
             },
             portfolio: {
-                'HTML5': 'This entire single-page site is hand-written HTML, no framework.',
-                'CSS3': 'All the styling is hand-written CSS: the tan theme, the animated background, the project popups and these 3D flip cards.',
-                'JavaScript': 'Plain vanilla JavaScript runs the project popups, these flip cards, and the scroll-based nav highlighting — no libraries.',
-                'Vercel': 'Deployed live on Vercel, with a GitHub Pages copy as a backup.'
+                'HTML5': 'This whole single-page site is hand-written HTML with no framework, just clean semantic markup that I wrote myself.',
+                'CSS3': 'Every bit of styling is hand-written CSS: the tan and white theme, the slowly shifting background, the project popups, and these 3D flip cards you are clicking on right now.',
+                'JavaScript': 'Plain vanilla JavaScript, no libraries at all, runs the project popups, these flip cards, and the way the nav highlights each section as you scroll past it.',
+                'Vercel': 'It is deployed live on Vercel, with a GitHub Pages copy kept around as a backup.'
             },
             car: {
-                'Python': 'The entire self-driving stack is Python. I trained eight separate YOLO models (cars, people, bikes, road signs, traffic lights, lanes, crosswalks and road segmentation) for perception, built a PilotNet-style CNN in PyTorch that steers straight from the camera, and improved it with a DAgger loop that gathers corrective expert examples inside the CARLA simulator.'
+                'Python': 'The entire self-driving stack is written in Python. For perception I trained eight separate YOLO models, one each for cars, people, bikes, road signs, traffic lights, lane lines, crosswalks and road segmentation, so the car can actually make sense of what the camera sees. For the driving itself I built a PilotNet-style convolutional neural network in PyTorch that looks at the camera and predicts how to steer, then improved it with a DAgger loop that keeps collecting corrective examples from an expert driver inside the CARLA simulator, which teaches the model how to recover from its own mistakes.'
             },
             handdrone: {
-                'Python': 'All Python. I trained an image classifier for each hand sign (thumbs up, thumbs down, peace), then ran the live camera detections through a controller that sends flight commands to the Tello drone with djitellopy, fusing the gesture signals so the flying stays stable.'
+                'Python': 'All Python. I trained a small image classifier for each hand sign (thumbs up, thumbs down and peace) on my own datasets, then fed the live camera detections into a controller that turns each gesture into a flight command and sends it to the Tello drone with djitellopy. I also blended the gesture readings together over time so one shaky frame does not make the drone jump.'
             },
             dancedrone: {
-                'Python': 'All Python. It uses librosa to analyze the song’s beat, plays the track with sounddevice, and choreographs the Tello drone (flips, curves and RC moves via djitellopy) in time with the music, with boundary-safety logic so it stays inside a safe box.'
+                'Python': 'All Python. It uses librosa to analyze the song and find its beat, plays the track through sounddevice, and choreographs the Tello drone with djitellopy, timing flips, curves and little RC moves to the music. I added boundary-safety logic that nudges it back toward the center so it always stays inside a safe box while it dances.'
             }
         };
 
@@ -1547,7 +1547,7 @@
                 '<div class="modal-usage">'
                 + '<div class="usage-emoji">' + emoji + '</div>'
                 + '<h3>' + name + '</h3>'
-                + '<p><strong>' + skill + '</strong> — ' + usageText(skill, projectId) + '</p>'
+                + '<p><strong>' + skill + '</strong>: ' + usageText(skill, projectId) + '</p>'
                 + '</div>';
             modal.classList.add('active');
             modal.setAttribute('aria-hidden', 'false');
@@ -1571,7 +1571,7 @@
             const back = document.createElement('div');
             back.className = 'skill-face skill-face-back';
             if (ids.length) {
-                back.innerHTML = '<div class="skill-back-title">Used in — click one</div>';
+                back.innerHTML = '<div class="skill-back-title">Used in (click one)</div>';
                 const listEl = document.createElement('div');
                 listEl.className = 'skill-back-list';
                 ids.forEach(id => {
