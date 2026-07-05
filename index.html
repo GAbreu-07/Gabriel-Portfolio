@@ -312,6 +312,27 @@
             margin-top: 2rem;
         }
 
+        .project-group-title {
+            color: #423d36;
+            font-size: 1.6rem;
+            text-align: center;
+            margin: 3rem 0 0;
+        }
+
+        .project-group-title:first-of-type {
+            margin-top: 1rem;
+        }
+
+        .project-group-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #a8916f, #8a7357);
+            margin: 0.6rem auto 0;
+            border-radius: 2px;
+        }
+
         .project-card {
             background: linear-gradient(135deg, #fbfaf7 0%, #eee9e0 100%);
             border: 2px solid #e6e1d7;
@@ -491,6 +512,60 @@
             margin: auto 0;
         }
 
+        .skill-proj {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: 1px solid #e6e1d7;
+            border-radius: 6px;
+            padding: 0.4rem 0.55rem;
+            color: #6b665c;
+            font-family: inherit;
+            font-size: 0.82rem;
+            line-height: 1.3;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s, background 0.2s;
+        }
+
+        .skill-proj:hover {
+            border-color: #a8916f;
+            color: #423d36;
+            background: #f2efe8;
+        }
+
+        .modal-usage {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            text-align: center;
+            padding: 2rem;
+            color: #6b665c;
+        }
+
+        .modal-usage .usage-emoji {
+            font-size: 4.5rem;
+        }
+
+        .modal-usage h3 {
+            color: #423d36;
+            font-size: 1.6rem;
+        }
+
+        .modal-usage p {
+            max-width: 640px;
+            font-size: 1.15rem;
+            line-height: 1.7;
+        }
+
+        .modal-usage strong {
+            color: #a8916f;
+        }
+
         .skill-icon {
             width: 2.5rem;
             height: 2.5rem;
@@ -642,15 +717,18 @@
 
         /* Project card -> clickable affordance */
         .project-card {
-            cursor: pointer;
             position: relative;
+        }
+
+        .project-card.clickable {
+            cursor: pointer;
         }
 
         .project-image {
             position: relative;
         }
 
-        .project-image::after {
+        .project-card.clickable .project-image::after {
             content: 'Click to open';
             position: absolute;
             inset: 0;
@@ -666,7 +744,7 @@
             transition: opacity 0.3s;
         }
 
-        .project-card:hover .project-image::after {
+        .project-card.clickable:hover .project-image::after {
             opacity: 1;
         }
 
@@ -949,14 +1027,15 @@
             <h1 class="page-title">My Projects</h1>
             <p class="page-subtitle">A mix of what I've built, from web apps to AI and robotics</p>
 
+            <h2 class="project-group-title">Websites</h2>
             <div class="projects-grid">
                 <!-- DrivenByFaith3D Store -->
-                <div class="project-card" role="button" tabindex="0" data-type="iframe" data-src="https://drivenbyfaith3d.com" data-title="DrivenByFaith3D Store">
+                <div class="project-card clickable" role="button" tabindex="0" data-type="iframe" data-src="https://drivenbyfaith3d.com" data-title="DrivenByFaith3D Store">
                     <div class="project-image">🛒</div>
                     <div class="project-content">
                         <h2>DrivenByFaith3D Store</h2>
                         <p>
-                            This is the online store that runs my 3D printing business. I built all of it: the product listings, a shopping cart, order forms for each service, Stripe checkout, user accounts with email verification, order tracking, and an admin dashboard where I manage orders and inventory.
+                            The full e-commerce platform behind my 3D printing business, designed, built and run entirely by me. Customers browse products and print services, add to a cart, and pay through real Stripe checkout, while I run the whole operation — products, orders, coupons, availability and customer messages — from a custom admin dashboard. It also handles user accounts, email verification, order tracking and shipping.
                         </p>
                         <div class="project-tech">
                             <span class="tech-tag">Next.js 14</span>
@@ -971,8 +1050,72 @@
                     </div>
                 </div>
 
+                <!-- Business Expense Tracker (web) -->
+                <div class="project-card clickable" role="button" tabindex="0" data-type="iframe" data-src="https://business-expense-tracker-pi.vercel.app" data-title="Business Expense Tracker">
+                    <div class="project-image">📊</div>
+                    <div class="project-content">
+                        <h2>Business Expense Tracker</h2>
+                        <p>
+                            A private web app I built to run the money side of DrivenByFaith3D. It keeps costs, orders and loans in one place, and its best trick is statement import: I upload a bank statement (PDF, CSV, OFX or QFX), it pulls out the transactions, and I review and file each one into costs, orders or loans before anything is saved. It replaced the pile of spreadsheets I used to juggle.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Next.js</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                            <span class="tech-tag">Vercel</span>
+                        </div>
+                        <a href="https://business-expense-tracker-pi.vercel.app" target="_blank" rel="noopener" class="project-link">Visit Live Site →</a>
+                    </div>
+                </div>
+
+                <!-- Church Check-In System -->
+                <div class="project-card clickable" role="button" tabindex="0" data-type="iframe" data-src="https://church-check-in-smoky.vercel.app" data-title="Family Faith Formation Check-In">
+                    <div class="project-image">⛪</div>
+                    <div class="project-content">
+                        <h2>Family Faith Formation Check-In</h2>
+                        <p>
+                            A check-in system I built for my parish's Family Faith Formation program. Instead of paper sign-in sheets, families check their kids into the right classroom in seconds, catechists take attendance for their own sessions, and admins manage families, classrooms and staff — all backed by QR codes and secure staff logins to keep it running smoothly.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Next.js</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Prisma</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                            <span class="tech-tag">NextAuth</span>
+                            <span class="tech-tag">Vercel</span>
+                        </div>
+                        <a href="https://church-check-in-smoky.vercel.app" target="_blank" rel="noopener" class="project-link">Visit Live Site →</a>
+                    </div>
+                </div>
+
+                <!-- Expense Tracker -->
+                <div class="project-card clickable" role="button" tabindex="0" data-type="iframe" data-src="https://expense-tracker-free.vercel.app" data-title="Expense Tracking Software">
+                    <div class="project-image">💸</div>
+                    <div class="project-content">
+                        <h2>Expense Tracking Software</h2>
+                        <p>
+                            A private expense tracker that comes as both a desktop app and a website, and the two stay in sync. You import your bank and credit card statements (OFX, QFX, CSV, or PDF), review and de-duplicate the new charges, and it auto-categorizes everything, tracks multiple accounts, and charts where your money goes. Your data sits in an encrypted database on your own device — the optional cross-device sync only ever moves an end-to-end encrypted blob (with invite-code sign-up and self-service account reset), so no one, not even the server, can read your finances.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Electron</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">SQLite</span>
+                            <span class="tech-tag">Tailwind CSS</span>
+                            <span class="tech-tag">Vercel</span>
+                        </div>
+                        <a href="https://expense-tracker-free.vercel.app" target="_blank" rel="noopener" class="project-link">Visit Live Site →</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <h2 class="project-group-title">Apps &amp; Robotics</h2>
+            <div class="projects-grid">
+
                 <!-- Self-Driving Car -->
-                <div class="project-card" role="button" tabindex="0" data-type="placeholder" data-title="Self-Driving Car">
+                <div class="project-card">
                     <div class="project-image">🚗</div>
                     <div class="project-content">
                         <h2>Self-Driving Car</h2>
@@ -991,7 +1134,7 @@
                 </div>
 
                 <!-- Hand-Gesture Drone -->
-                <div class="project-card" role="button" tabindex="0" data-type="video" data-src="media/hand-gesture-drone.mp4" data-title="Hand-Gesture Drone">
+                <div class="project-card">
                     <div class="project-image">🖐️</div>
                     <div class="project-content">
                         <h2>Hand-Gesture Drone</h2>
@@ -1009,7 +1152,7 @@
                 </div>
 
                 <!-- Dancing Drone -->
-                <div class="project-card" role="button" tabindex="0" data-type="placeholder" data-title="Dancing Drone">
+                <div class="project-card">
                     <div class="project-image">🕺</div>
                     <div class="project-content">
                         <h2>Dancing Drone</h2>
@@ -1020,23 +1163,6 @@
                             <span class="tech-tag">Python</span>
                             <span class="tech-tag">Tello SDK</span>
                             <span class="tech-tag">Automation</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Expense Tracker -->
-                <div class="project-card" role="button" tabindex="0" data-type="placeholder" data-title="Expense Tracking Software">
-                    <div class="project-image">💸</div>
-                    <div class="project-content">
-                        <h2>Expense Tracking Software</h2>
-                        <p>
-                            A free expense tracker that runs entirely on your own computer, with no cloud or outside services. You import your bank and credit card statements (CSV or PDF) and it sorts your transactions into categories on its own, handles multiple accounts, skips duplicate imports, and shows where your money goes with an interactive dashboard.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Electron</span>
-                            <span class="tech-tag">SQLite</span>
-                            <span class="tech-tag">JavaScript</span>
-                            <span class="tech-tag">Node.js</span>
                         </div>
                     </div>
                 </div>
@@ -1285,8 +1411,12 @@
             document.body.style.overflow = '';
         }
 
-        document.querySelectorAll('.project-card').forEach(card => {
-            card.addEventListener('click', () => openProject(card));
+        document.querySelectorAll('.project-card.clickable').forEach(card => {
+            card.addEventListener('click', (e) => {
+                // let the inner "Visit Live Site" link open in a new tab on its own
+                if (e.target.closest('a')) return;
+                openProject(card);
+            });
             card.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
@@ -1310,32 +1440,119 @@
             handdrone: '🖐️ Hand-Gesture Drone',
             dancedrone: '🕺 Dancing Drone',
             expense: '💸 Expense Tracker',
+            biztracker: '📊 Business Expense Tracker',
+            church: '⛪ Family Faith Formation Check-In',
             portfolio: '🌐 Portfolio Website'
         };
 
         const SKILL_PROJECTS = {
-            'JavaScript': ['store', 'expense', 'portfolio'],
-            'TypeScript': ['store'],
+            'JavaScript': ['store', 'biztracker', 'church', 'expense', 'portfolio'],
+            'TypeScript': ['store', 'expense'],
             'Python': ['car', 'handdrone', 'dancedrone'],
             'Java': [],
             'C++': [],
-            'SQL': ['store', 'expense'],
-            'React': ['store'],
-            'Next.js': ['store'],
-            'HTML5': ['store', 'portfolio'],
-            'CSS3': ['store', 'portfolio'],
-            'Tailwind CSS': ['store'],
-            'Node.js': ['store', 'expense'],
-            'Prisma': ['store'],
-            'PostgreSQL': ['store'],
+            'SQL': ['store', 'biztracker', 'church', 'expense'],
+            'React': ['store', 'biztracker', 'church', 'expense'],
+            'Next.js': ['store', 'biztracker', 'church'],
+            'HTML5': ['portfolio'],
+            'CSS3': ['portfolio'],
+            'Tailwind CSS': ['store', 'expense'],
+            'Node.js': ['store', 'biztracker', 'church', 'expense'],
+            'Prisma': ['store', 'church'],
+            'PostgreSQL': ['store', 'biztracker', 'church'],
             'SQLite': ['expense'],
             'Supabase': ['store'],
-            'Git & GitHub': ['store', 'car', 'handdrone', 'dancedrone', 'expense', 'portfolio'],
-            'VS Code': ['store', 'car', 'handdrone', 'dancedrone', 'expense', 'portfolio'],
+            'Git & GitHub': ['store', 'biztracker', 'church', 'car', 'handdrone', 'dancedrone', 'expense', 'portfolio'],
+            'VS Code': ['store', 'biztracker', 'church', 'car', 'handdrone', 'dancedrone', 'expense', 'portfolio'],
             'Electron': ['expense'],
             'Stripe': ['store'],
-            'Vercel': ['store']
+            'Vercel': ['store', 'biztracker', 'church', 'expense', 'portfolio']
         };
+
+        // How each skill was used, per project (Git & VS Code handled generically below)
+        const USAGE = {
+            store: {
+                'Next.js': 'Built the whole store on the Next.js App Router: roughly 18 page routes for the storefront, service booking, gallery, order tracking and an admin dashboard, backed by around 20 API routes.',
+                'React': 'Every screen is React — the product listings and cart, customer account pages, and the admin panels for products, orders, coupons and availability.',
+                'TypeScript': 'The entire codebase is TypeScript, so the components, Prisma models and API routes are type-checked end to end.',
+                'JavaScript': 'All of the app and API logic is written in TypeScript on top of Next.js.',
+                'Tailwind CSS': 'Styled the entire storefront and admin interface with Tailwind utility classes.',
+                'Node.js': 'The API routes and server actions — orders, payments, email, image uploads — all run server-side on Node.',
+                'Prisma': 'Modeled the whole database in Prisma: 17 models including User, Product, Order, Address, Review, Coupon, Booking and AvailabilitySlot, all queried through Prisma Client.',
+                'PostgreSQL': 'Every bit of store data — products, orders, customers, inventory — lives in a PostgreSQL database.',
+                'SQL': 'All the store data is stored relationally in Postgres, with Prisma generating the SQL underneath.',
+                'Supabase': 'The store’s PostgreSQL database is hosted on Supabase.',
+                'Stripe': 'Wired up real payments with Stripe Checkout Sessions, a customer billing portal, and a webhook that marks orders paid when a charge succeeds.',
+                'Vercel': 'Hosted on Vercel, using Vercel Blob to store customer-uploaded order photos and gallery images.'
+            },
+            biztracker: {
+                'Next.js': 'Built as a Next.js App Router app with pages for costs, orders, loans, statement import, a login, and a demo mode.',
+                'React': 'The costs, orders and loans tables and the import-review screen — where I assign each imported transaction — are all React.',
+                'JavaScript': 'Written in TypeScript across the pages and API routes.',
+                'Node.js': 'Runs the database queries and parses uploaded bank statements server-side on Node.',
+                'PostgreSQL': 'Uses a Postgres database with tables for costs, orders, loans, and the import batches and transactions.',
+                'SQL': 'Talks to Postgres with hand-written SQL through node-postgres (pg) — no ORM — including the schema and every query.',
+                'Vercel': 'Deployed on Vercel.'
+            },
+            church: {
+                'Next.js': 'Built on the Next.js App Router with separate areas: a family check-in screen, a catechist attendance view, an admin section, and a login.',
+                'React': 'The family-search check-in flow, the catechist attendance view, and the admin screens for families, sessions and printable QR codes are all React.',
+                'JavaScript': 'Written in TypeScript throughout.',
+                'Node.js': 'Handles staff logins (NextAuth with bcrypt-hashed passwords) and all the attendance writes server-side on Node.',
+                'Prisma': 'Modeled the domain in Prisma — Family, Child, Classroom, StaffUser, Session and AttendanceRecord — with real database migrations.',
+                'PostgreSQL': 'Families, children, staff and attendance records are all stored in a Postgres database.',
+                'SQL': 'Reads and writes the attendance data in Postgres through Prisma.',
+                'Vercel': 'Deployed on Vercel.'
+            },
+            expense: {
+                'Electron': 'The desktop version is an Electron app (built with electron-vite) — a React + Tailwind interface running on a Node main process.',
+                'React': 'The desktop app and the web version share the same React + Tailwind interface, with Recharts driving the spending dashboard.',
+                'TypeScript': 'The whole thing — desktop app, web app, and the sync functions — is written in TypeScript.',
+                'Tailwind CSS': 'Styled both the desktop and the web version with Tailwind.',
+                'SQLite': 'Transactions live in an encrypted SQLite database (better-sqlite3-multiple-ciphers on desktop, sql.js on the web) that stays on your own device.',
+                'SQL': 'Reads and writes your accounts and transactions with SQL against that local SQLite database.',
+                'JavaScript': 'Written in TypeScript across the desktop app, the web app, and the serverless sync functions.',
+                'Node.js': 'Node runs the Electron main process (PDF parsing with pdf.js, watched-folder imports with chokidar) plus the serverless functions for invite codes and the sync relay.',
+                'Vercel': 'The web version is hosted on Vercel, and the opt-in cross-device sync runs on Vercel Blob — it only ever stores one opaque, end-to-end encrypted blob, so the server can never read your data.'
+            },
+            portfolio: {
+                'HTML5': 'This entire single-page site is hand-written HTML, no framework.',
+                'CSS3': 'All the styling is hand-written CSS: the tan theme, the animated background, the project popups and these 3D flip cards.',
+                'JavaScript': 'Plain vanilla JavaScript runs the project popups, these flip cards, and the scroll-based nav highlighting — no libraries.',
+                'Vercel': 'Deployed live on Vercel, with a GitHub Pages copy as a backup.'
+            },
+            car: {
+                'Python': 'The entire self-driving stack is Python. I trained eight separate YOLO models (cars, people, bikes, road signs, traffic lights, lanes, crosswalks and road segmentation) for perception, built a PilotNet-style CNN in PyTorch that steers straight from the camera, and improved it with a DAgger loop that gathers corrective expert examples inside the CARLA simulator.'
+            },
+            handdrone: {
+                'Python': 'All Python. I trained an image classifier for each hand sign (thumbs up, thumbs down, peace), then ran the live camera detections through a controller that sends flight commands to the Tello drone with djitellopy, fusing the gesture signals so the flying stays stable.'
+            },
+            dancedrone: {
+                'Python': 'All Python. It uses librosa to analyze the song’s beat, plays the track with sounddevice, and choreographs the Tello drone (flips, curves and RC moves via djitellopy) in time with the music, with boundary-safety logic so it stays inside a safe box.'
+            }
+        };
+
+        function usageText(skill, projectId) {
+            if (skill === 'Git & GitHub') return 'Version-controlled with Git and hosted on GitHub.';
+            if (skill === 'VS Code') return 'Built in VS Code, my main editor.';
+            return (USAGE[projectId] && USAGE[projectId][skill]) || ('Used ' + skill + ' while building this project.');
+        }
+
+        function openUsage(skill, projectId) {
+            const full = PROJECT_NAMES[projectId] || '';
+            const emoji = full.split(' ')[0] || '';
+            const name = full.replace(/^\S+\s/, '');
+            modalTitle.textContent = skill + '  ·  ' + name;
+            modalBody.innerHTML =
+                '<div class="modal-usage">'
+                + '<div class="usage-emoji">' + emoji + '</div>'
+                + '<h3>' + name + '</h3>'
+                + '<p><strong>' + skill + '</strong> — ' + usageText(skill, projectId) + '</p>'
+                + '</div>';
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
 
         document.querySelectorAll('.skill-item').forEach(item => {
             const heading = item.querySelector('h3');
@@ -1354,9 +1571,21 @@
             const back = document.createElement('div');
             back.className = 'skill-face skill-face-back';
             if (ids.length) {
-                let list = '';
-                ids.forEach(id => { list += '<li>' + PROJECT_NAMES[id] + '</li>'; });
-                back.innerHTML = '<div class="skill-back-title">Used in</div><ul class="skill-back-list">' + list + '</ul>';
+                back.innerHTML = '<div class="skill-back-title">Used in — click one</div>';
+                const listEl = document.createElement('div');
+                listEl.className = 'skill-back-list';
+                ids.forEach(id => {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'skill-proj';
+                    chip.textContent = PROJECT_NAMES[id];
+                    chip.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        openUsage(skillName, id);
+                    });
+                    listEl.appendChild(chip);
+                });
+                back.appendChild(listEl);
             } else {
                 back.innerHTML = '<div class="skill-back-note">Coursework &amp; practice projects</div>';
             }
@@ -1369,7 +1598,7 @@
             item.setAttribute('tabindex', '0');
             item.addEventListener('click', () => item.classList.toggle('flipped'));
             item.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
+                if ((e.key === 'Enter' || e.key === ' ') && e.target === item) {
                     e.preventDefault();
                     item.classList.toggle('flipped');
                 }
